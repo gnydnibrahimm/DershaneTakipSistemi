@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AkademiTakip — Dershane Takip Sistemi (C# OOP + MySQL)</title>
+  <meta name="description" content="Nesne Tabanlı Programlama (C# ASP.NET Core) ve MySQL veritabanı ile geliştirilmiş modern dershane yönetim ve takip sistemi." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M6 14l10-5 10 5-10 5-10-5zm4 2.5v4.5c2 2 10 2 12 0v-4.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- GİRİŞ EKRANI -->
+  <section id="login-screen" class="login-screen">
+    <div class="login-shell">
+      <div class="login-brand-panel">
+        <div class="brand-mark">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <p class="eyebrow">C# ASP.NET Core &amp; MySQL 8.0</p>
+          <h1>AkademiTakip<br/>Dershane Sistemi</h1>
+          <p class="lead">Öğrenci, veli, öğretmen, haftalık ders programı, yoklama, TYT/AYT deneme analizleri ve taksitli ödeme takibi tek platformda.</p>
+        </div>
+        <ul class="oop-highlights">
+          <li><strong>Soyutlama &amp; Kalıtım:</strong> BaseEntity, Kisi ve SinavSonucu sınıf hiyerarşileri</li>
+          <li><strong>Kapsülleme:</strong> TC, e-posta, kontenjan, soru sınırı ve tahsilat iş kuralları</li>
+          <li><strong>Çok Biçimlilik:</strong> TYT/AYT net-puan hesabı ve rol bazlı kişi davranışları</li>
+          <li><strong>İlişkisel MySQL:</strong> 10 normalize tablo, Foreign Key kısıtları ve Repository deseni</li>
+        </ul>
+      </div>
+
+      <div class="login-form-panel">
+        <div class="login-header">
+          <h2>Sisteme Giriş Yap</h2>
+          <p>Kurumsal hesabınızla giriş yapın veya sunum için hazır rollerden birini seçin.</p>
+        </div>
+
+        <form id="login-form" class="form-stack">
+          <div class="field">
+            <label for="login-username">Kullanıcı Adı</label>
+            <input id="login-username" type="text" placeholder="admin, ogretmen veya ogrenci" required autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="login-password">Şifre</label>
+            <input id="login-password" type="password" placeholder="••••••" required autocomplete="current-password" />
+          </div>
+          <div id="login-error" class="inline-error hidden" role="alert"></div>
+          <button id="login-submit-btn" type="submit" class="btn btn-primary btn-full">Giriş Yap</button>
+        </form>
+
+        <div class="demo-roles">
+          <span class="demo-label">Hızlı Sunum Girişi (Şifre: <code>123456</code>)</span>
+          <div class="demo-role-grid">
+            <button type="button" class="demo-role-btn" data-user="admin" data-pass="123456">
+              <strong>Yönetici</strong>
+              <span>Tam yetki (CRUD)</span>
+            </button>
+            <button type="button" class="demo-role-btn" data-user="ogretmen" data-pass="123456">
+              <strong>Öğretmen</strong>
+              <span>Yoklama &amp; Sınav</span>
+            </button>
+            <button type="button" class="demo-role-btn" data-user="ogrenci" data-pass="123456">
+              <strong>Öğrenci</strong>
+              <span>Kişisel takip</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANA UYGULAMA -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar" aria-label="Ana menü">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <div class="brand-mark sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">AkademiTakip</div>
+            <div class="brand-sub">Dershane Yönetimi</div>
+          </div>
+        </div>
+
+        <nav id="sidebar-nav" class="sidebar-nav"></nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div id="user-avatar" class="avatar">AK</div>
+          <div class="user-meta">
+            <div id="user-name" class="user-name">—</div>
+            <span id="user-role-badge" class="badge badge-teal">—</span>
+          </div>
+        </div>
+        <button id="logout-btn" type="button" class="btn btn-ghost btn-sm btn-full">Çıkış Yap</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" type="button" class="icon-btn mobile-only" aria-label="Menüyü aç/kapat">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Genel Bakış</h1>
+            <p id="page-subtitle" class="page-subtitle">Kurum özet göstergeleri ve güncel akademik durum</p>
+          </div>
+        </div>
+        <div id="topbar-actions" class="topbar-actions"></div>
+      </header>
+
+      <main id="page-content" class="page-content"></main>
+    </div>
+  </div>
+
+  <!-- MODAL / DETAY PENCERESİ -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-box" class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title">İşlem</h2>
+        <button id="modal-close" type="button" class="icon-btn" aria-label="Kapat">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- BİLDİRİM TOAST -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

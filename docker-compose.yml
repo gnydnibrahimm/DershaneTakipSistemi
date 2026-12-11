@@ -1,0 +1,18 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: dershane_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: dershane_takip
+      MYSQL_USER: dershane_user
+      MYSQL_PASSWORD: Dershane123!
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./Database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
