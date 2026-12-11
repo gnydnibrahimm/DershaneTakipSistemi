@@ -57,80 +57,72 @@ html, body {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 24px;
-  background: linear-gradient(135deg, #eef3f7 0%, #f8fafc 55%, #e6f4f1 100%);
+  padding: 28px;
+  background: #f6f4ef;
+  position: relative;
 }
 
 .login-shell {
   width: 100%;
-  max-width: 960px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  box-shadow: var(--shadow-lg);
+  max-width: 980px;
+  min-height: 560px;
+  background: #ffffff;
+  border: 1px solid #e7e5e0;
+  border-radius: 22px;
+  box-shadow: 0 22px 48px rgba(8, 28, 48, 0.08);
   overflow: hidden;
   display: grid;
-  grid-template-columns: 1.08fr 1fr;
+  grid-template-columns: 0.96fr 1.04fr;
 }
 
 .login-brand-panel {
-  background: #0f1e33;
-  color: #f8fafc;
-  padding: 44px 40px;
+  background: #071c30;
+  color: #ffffff;
+  padding: 48px 46px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 28px;
+  justify-content: flex-start;
+  gap: 52px;
+}
+
+.login-brand-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.login-brand-name {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
 }
 
 .brand-mark {
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: var(--accent);
+  background: #097a6b;
   color: #fff;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 .brand-mark.sm { width: 36px; height: 36px; border-radius: 10px; }
 
-.eyebrow {
-  margin: 0 0 10px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #5eead4;
-}
-
-.brand-copy h1 {
-  margin: 0 0 14px;
-  font-size: 28px;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-.brand-copy .lead {
+.login-hero-title {
   margin: 0;
-  color: #cbd5e1;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: clamp(40px, 4.6vw, 56px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #ffffff;
 }
-
-.oop-highlights {
-  list-style: none;
-  margin: 0;
-  padding: 18px 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  display: grid;
-  gap: 10px;
-  font-size: 12.5px;
-  color: #cbd5e1;
-}
-.oop-highlights strong { color: #f8fafc; }
+.login-hero-title .hero-accent { color: #7ef2b6; }
 
 .login-form-panel {
-  padding: 44px 40px;
+  background: #ffffff;
+  padding: 52px 48px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -138,50 +130,129 @@ html, body {
 }
 
 .login-header h2 {
-  margin: 0 0 6px;
-  font-size: 22px;
-  letter-spacing: -0.015em;
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #071c30;
 }
-.login-header p { margin: 0; color: var(--ink-secondary); font-size: 13.5px; }
+.login-header p { margin: 0; color: #475569; font-size: 15px; }
+
+.login-form-panel .form-stack { gap: 18px; }
+.login-form-panel .field { gap: 7px; }
+.login-form-panel .field label { font-size: 14px; font-weight: 700; color: #071c30; }
+.login-form-panel input {
+  height: 46px;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 14.5px;
+  color: #071c30;
+  background: #ffffff;
+}
+.login-form-panel input::placeholder { color: #94a3b8; }
+
+.password-field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.password-field-wrap input { padding-right: 44px; }
+
+.password-toggle-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.password-toggle-btn:hover { color: #071c30; background: #f1f5f9; }
+
+.login-submit-btn {
+  background: #036954;
+  color: #ffffff;
+  height: 48px;
+  border-radius: 10px;
+  font-size: 15.5px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.login-submit-btn:hover { background: #025745; }
 
 .demo-roles {
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
+  padding-top: 22px;
+  border-top: 1px solid #e5e7eb;
   display: grid;
-  gap: 10px;
+  gap: 14px;
 }
 
-.demo-label { font-size: 12px; color: var(--ink-muted); font-weight: 500; }
-.demo-label code {
-  font-family: var(--font-mono);
-  background: var(--bg-subtle);
-  padding: 2px 6px;
-  border-radius: 5px;
-  color: var(--ink-primary);
-}
+.demo-label { font-size: 15px; color: #071c30; font-weight: 700; }
 
 .demo-role-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 10px;
 }
 
 .demo-role-btn {
-  background: var(--bg-page);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 10px 8px;
-  text-align: left;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 13px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   cursor: pointer;
   transition: all 0.16s ease;
   font-family: inherit;
+  color: #071c30;
+  font-size: 14px;
+  font-weight: 700;
 }
-.demo-role-btn strong { display: block; font-size: 13px; color: var(--ink-primary); }
-.demo-role-btn span { display: block; font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+.demo-role-btn svg { flex-shrink: 0; color: #071c30; }
 .demo-role-btn:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  border-color: #036954;
+  background: #f0faf7;
   transform: translateY(-1px);
+}
+
+.login-cursor-star {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  color: #071c30;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: color 0.18s ease, opacity 0.2s ease;
+  will-change: transform, color;
+  filter: drop-shadow(0 2px 5px rgba(7, 28, 48, 0.2));
+}
+.login-cursor-star.visible { opacity: 1; }
+.login-cursor-star.on-navy {
+  color: #ffffff;
+  filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.35));
+}
+.login-cursor-star svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (pointer: coarse) {
+  .login-cursor-star { display: none !important; }
 }
 
 /* ================= APP SHELL ================= */

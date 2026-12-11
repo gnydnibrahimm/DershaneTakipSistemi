@@ -8,66 +8,69 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M6 14l10-5 10 5-10 5-10-5zm4 2.5v4.5c2 2 10 2 12 0v-4.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
   <!-- GİRİŞ EKRANI -->
   <section id="login-screen" class="login-screen">
+    <div id="login-cursor-star" class="login-cursor-star" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+      </svg>
+    </div>
     <div class="login-shell">
       <div class="login-brand-panel">
-        <div class="brand-mark">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-          </svg>
+        <div class="login-brand-top">
+          <div class="brand-mark">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <span class="login-brand-name">AkademiTakip</span>
         </div>
-        <div class="brand-copy">
-          <p class="eyebrow">C# ASP.NET Core &amp; MySQL 8.0</p>
-          <h1>AkademiTakip<br/>Dershane Sistemi</h1>
-          <p class="lead">Öğrenci, veli, öğretmen, haftalık ders programı, yoklama, TYT/AYT deneme analizleri ve taksitli ödeme takibi tek platformda.</p>
-        </div>
-        <ul class="oop-highlights">
-          <li><strong>Soyutlama &amp; Kalıtım:</strong> BaseEntity, Kisi ve SinavSonucu sınıf hiyerarşileri</li>
-          <li><strong>Kapsülleme:</strong> TC, e-posta, kontenjan, soru sınırı ve tahsilat iş kuralları</li>
-          <li><strong>Çok Biçimlilik:</strong> TYT/AYT net-puan hesabı ve rol bazlı kişi davranışları</li>
-          <li><strong>İlişkisel MySQL:</strong> 10 normalize tablo, Foreign Key kısıtları ve Repository deseni</li>
-        </ul>
+        <h1 class="login-hero-title">Dershane<br />yönetimi<br /><span class="hero-accent">tek<br />ekranda</span></h1>
       </div>
 
       <div class="login-form-panel">
         <div class="login-header">
-          <h2>Sisteme Giriş Yap</h2>
-          <p>Kurumsal hesabınızla giriş yapın veya sunum için hazır rollerden birini seçin.</p>
+          <h2>Sisteme giriş yap</h2>
+          <p>Kurumsal hesabınızla devam edin.</p>
         </div>
 
         <form id="login-form" class="form-stack">
           <div class="field">
-            <label for="login-username">Kullanıcı Adı</label>
-            <input id="login-username" type="text" placeholder="admin, ogretmen veya ogrenci" required autocomplete="username" />
+            <label for="login-username">Kullanıcı adı</label>
+            <input id="login-username" type="text" placeholder="Kullanıcı adınızı girin" required autocomplete="username" />
           </div>
           <div class="field">
             <label for="login-password">Şifre</label>
-            <input id="login-password" type="password" placeholder="••••••" required autocomplete="current-password" />
+            <div class="password-field-wrap">
+              <input id="login-password" type="password" placeholder="Şifrenizi girin" required autocomplete="current-password" />
+              <button type="button" id="toggle-password-btn" class="password-toggle-btn" aria-label="Şifreyi göster veya gizle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
           </div>
           <div id="login-error" class="inline-error hidden" role="alert"></div>
-          <button id="login-submit-btn" type="submit" class="btn btn-primary btn-full">Giriş Yap</button>
+          <button id="login-submit-btn" type="submit" class="btn btn-primary btn-full login-submit-btn">Giriş yap</button>
         </form>
 
         <div class="demo-roles">
-          <span class="demo-label">Hızlı Sunum Girişi (Şifre: <code>123456</code>)</span>
+          <span class="demo-label">Hızlı demo girişi</span>
           <div class="demo-role-grid">
             <button type="button" class="demo-role-btn" data-user="admin" data-pass="123456">
-              <strong>Yönetici</strong>
-              <span>Tam yetki (CRUD)</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/><path d="M12 14v4"/></svg>
+              <span>Yönetici</span>
             </button>
             <button type="button" class="demo-role-btn" data-user="ogretmen" data-pass="123456">
-              <strong>Öğretmen</strong>
-              <span>Yoklama &amp; Sınav</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M12 15v5"/><path d="M8 20l4-4 4 4"/></svg>
+              <span>Öğretmen</span>
             </button>
             <button type="button" class="demo-role-btn" data-user="ogrenci" data-pass="123456">
-              <strong>Öğrenci</strong>
-              <span>Kişisel takip</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <span>Öğrenci</span>
             </button>
           </div>
         </div>

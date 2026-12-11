@@ -1381,6 +1381,63 @@ const App = (() => {
       });
     });
 
+    const togglePwdBtn = document.getElementById('toggle-password-btn');
+    const pwdInput = document.getElementById('login-password');
+    if (togglePwdBtn && pwdInput) {
+      togglePwdBtn.addEventListener('click', () => {
+        const isPwd = pwdInput.type === 'password';
+        pwdInput.type = isPwd ? 'text' : 'password';
+        togglePwdBtn.innerHTML = isPwd
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a21.8 21.8 0 0 1-3.17 4.49"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+      });
+    }
+
+    const star = document.getElementById('login-cursor-star');
+    const loginScreen = document.getElementById('login-screen');
+    const navyPanel = loginScreen ? loginScreen.querySelector('.login-brand-panel') : null;
+    if (star && loginScreen && navyPanel) {
+      let mx = -100, my = -100, sx = -100, sy = -100, active = false, rafId = null;
+      const updateStarColor = (x, y) => {
+        const r = navyPanel.getBoundingClientRect();
+        const overNavy = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+        star.classList.toggle('on-navy', overNavy);
+      };
+      const tick = () => {
+        if (!active || loginScreen.classList.contains('hidden')) {
+          star.classList.remove('visible');
+          rafId = null;
+          return;
+        }
+        sx += (mx - sx) * 0.24;
+        sy += (my - sy) * 0.24;
+        star.style.transform = `translate3d(${(sx - 11).toFixed(1)}px, ${(sy - 11).toFixed(1)}px, 0)`;
+        updateStarColor(sx, sy);
+        rafId = requestAnimationFrame(tick);
+      };
+      document.addEventListener('mousemove', (e) => {
+        if (loginScreen.classList.contains('hidden')) {
+          star.classList.remove('visible');
+          active = false;
+          return;
+        }
+        mx = e.clientX;
+        my = e.clientY;
+        if (!active) {
+          sx = mx;
+          sy = my;
+          active = true;
+          star.classList.add('visible');
+          updateStarColor(sx, sy);
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        }
+      });
+      document.addEventListener('mouseleave', () => {
+        active = false;
+        star.classList.remove('visible');
+      });
+    }
+
     document.getElementById('logout-btn').addEventListener('click', async () => {
       await Api.post('/api/auth/logout', {}).catch(() => {});
       Api.setToken('');
